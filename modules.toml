@@ -1,0 +1,9 @@
+# Конфигурация модулей космической станции.
+
+modules = [
+    "logging",
+    "database",
+    "validation",
+    "report",
+    "export",
+]
