@@ -7,10 +7,10 @@
 /// 4. Что зависимости реально внедряются контейнером (DI).
 
 // Подключаем модули из основного крейта.
-use framework::core::container::ServiceContainer;
-use framework::core::module_trait::Module;
-use framework::core::resolver::{resolve_order, ModuleInfo, ResolverError};
-use framework::core::app::Application;
+use starforge::core::container::ServiceContainer;
+use starforge::core::module_trait::Module;
+use starforge::core::resolver::{resolve_order, ModuleInfo, ResolverError};
+use starforge::core::app::Application;
 
 // ============================================================
 // 1. ТЕСТЫ ПОРЯДКА ЗАПУСКА
@@ -281,10 +281,10 @@ fn test_container_logs_operations() {
 #[test]
 fn test_modules_use_container_not_manual_creation() {
     // Создаём мини-приложение и проверяем, что модули берут зависимости из контейнера.
-    use framework::modules::logging::LoggingModule;
-    use framework::modules::database::DatabaseModule;
-    use framework::modules::logging::LogService;
-    use framework::modules::database::DatabaseService;
+    use starforge::modules::logging::LoggingModule;
+    use starforge::modules::database::DatabaseModule;
+    use starforge::modules::logging::LogService;
+    use starforge::modules::database::DatabaseService;
 
     let mut app = Application::new();
     app.register_module(Box::new(LoggingModule));
@@ -319,11 +319,11 @@ fn test_modules_use_container_not_manual_creation() {
 
 #[test]
 fn test_full_application_modules_use_di() {
-    use framework::modules::logging::LoggingModule;
-    use framework::modules::database::DatabaseModule;
-    use framework::modules::validation::ValidationModule;
-    use framework::modules::report::ReportModule;
-    use framework::modules::export::ExportModule;
+    use starforge::modules::logging::LoggingModule;
+    use starforge::modules::database::DatabaseModule;
+    use starforge::modules::validation::ValidationModule;
+    use starforge::modules::report::ReportModule;
+    use starforge::modules::export::ExportModule;
 
     let mut app = Application::new();
     app.register_module(Box::new(LoggingModule));
